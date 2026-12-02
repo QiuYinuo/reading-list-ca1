@@ -7,3 +7,5 @@
 - Chose immutable records and a hash-map collection so edits validate before replacement. JSON persistence and command handling follow in separate reviewed features.
 
 AI tools assisted with implementation, testing, and documentation preparation.
+- PR 2: three storage assertions failed before implementation. Added explicit JSON node type checks, schema/counter validation, duplicate-ID rejection and sibling-file atomic replacement. Six tests then passed. Persisted nextId is a high-water mark that the CLI will advance; deleting a book will not reset it. Missing files start empty; malformed existing files raise errors and retain their contents.
+- PR 2 review identified that Jackson readTree defaults ignore trailing documents. Added a regression that failed, then enabled FAIL_ON_TRAILING_TOKENS and strict duplicate-key detection. Seven tests passed after the fix (02-trailing-red/green evidence).
