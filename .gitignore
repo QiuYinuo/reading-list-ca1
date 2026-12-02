@@ -1,0 +1,6 @@
+.gradle/
+build/
+.idea/
+*.iml
+reading-list.json
+.DS_Store
