@@ -28,6 +28,14 @@ class JsonStoreTest {
             assertEquals(content, Files.readString(path))
         }
     }
+    @Test fun `reject trailing content and duplicate keys`() {
+        val path = directory.resolve("books.json")
+        val valid = """{"schemaVersion":1,"nextId":1,"books":[]}"""
+        listOf(valid + " {}", valid + " garbage", """{"schemaVersion":1,"schemaVersion":2,"nextId":1,"books":[]}""").forEach {
+            Files.writeString(path, it)
+            assertThrows(IllegalArgumentException::class.java) { JsonStore(path).load() }
+        }
+    }
     @Test fun `reject duplicate identities and stale counter`() {
         val store = JsonStore(directory.resolve("books.json"))
         val book = Book(1, "A", "B", 1)

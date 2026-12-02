@@ -10,6 +10,8 @@ import java.nio.file.StandardCopyOption
 
 class JsonStore(private val path: Path) {
     private val mapper = jacksonObjectMapper()
+        .enable(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+        .enable(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
     fun load(): Snapshot {
         if (!Files.exists(path)) return Snapshot()
         val root = try {
