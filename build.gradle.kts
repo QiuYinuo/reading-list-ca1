@@ -4,6 +4,8 @@ plugins {
     jacoco
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
 }
+version = "1.0.0"
+
 repositories { mavenCentral() }
 kotlin { jvmToolchain(17) }
 dependencies {
@@ -15,3 +17,6 @@ application { mainClass.set("reading.MainKt") }
 tasks.test { useJUnitPlatform() }
 jacoco { toolVersion = "0.8.13" }
 tasks.jacocoTestReport { dependsOn(tasks.test); reports { xml.required.set(true); html.required.set(true) } }
+tasks.test {
+    systemProperty("app.classpath", sourceSets.main.get().runtimeClasspath.asPath)
+}

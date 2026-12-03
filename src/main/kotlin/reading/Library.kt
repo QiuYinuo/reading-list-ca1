@@ -22,4 +22,20 @@ class Library(initial: List<Book> = emptyList()) {
         require(maximum < Int.MAX_VALUE) { "No more IDs available" }
         return maximum + 1
     }
+    fun recommend(limit: Int): List<Book> {
+        require(limit > 0) { "Recommendation count must be positive" }
+        val order = compareByDescending<Book> { it.priority }
+            .thenBy { it.planned == null }
+            .thenBy { it.planned?.let(java.time.LocalDate::parse) }.thenBy { it.id }
+        val queue = java.util.PriorityQueue(order)
+        queue.addAll(books.values.filter { it.read < it.pages })
+        return buildList {
+            repeat(minOf(limit, queue.size)) { add(queue.remove()) }
+        }
+    }
+    fun search(query: String): List<Book> = all().filter {
+        it.title.contains(query, ignoreCase = true) || it.author.contains(query, ignoreCase = true)
+    }
+    fun statistics(): String = "Books: ${books.size} | Finished: ${books.values.count { it.read == it.pages }}" +
+        " | Read pages: ${books.values.sumOf { it.read.toLong() }}/${books.values.sumOf { it.pages.toLong() }}"
 }

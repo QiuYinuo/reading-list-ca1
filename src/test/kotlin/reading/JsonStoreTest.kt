@@ -1,6 +1,7 @@
 package reading
 
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Files
@@ -31,7 +32,9 @@ class JsonStoreTest {
     @Test fun `reject trailing content and duplicate keys`() {
         val path = directory.resolve("books.json")
         val valid = """{"schemaVersion":1,"nextId":1,"books":[]}"""
-        listOf(valid + " {}", valid + " garbage", """{"schemaVersion":1,"schemaVersion":2,"nextId":1,"books":[]}""").forEach {
+        listOf(
+            valid + " {}", valid + " garbage",
+            """{"schemaVersion":1,"schemaVersion":2,"nextId":1,"books":[]}""").forEach {
             Files.writeString(path, it)
             assertThrows(IllegalArgumentException::class.java) { JsonStore(path).load() }
         }
