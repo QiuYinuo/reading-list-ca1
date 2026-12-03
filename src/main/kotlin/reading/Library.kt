@@ -25,7 +25,8 @@ class Library(initial: List<Book> = emptyList()) {
     fun recommend(limit: Int): List<Book> {
         require(limit > 0) { "Recommendation count must be positive" }
         val order = compareByDescending<Book> { it.priority }
-            .thenBy { it.planned ?: "9999-12-31" }.thenBy { it.id }
+            .thenBy { it.planned == null }
+            .thenBy { it.planned?.let(java.time.LocalDate::parse) }.thenBy { it.id }
         val queue = java.util.PriorityQueue(order)
         queue.addAll(books.values.filter { it.read < it.pages })
         return buildList {

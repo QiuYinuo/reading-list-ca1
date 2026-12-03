@@ -43,9 +43,9 @@ Storage is intended for one process at a time; simultaneous writers are unsuppor
 
 `build` includes JUnit tests and detekt. `jacocoTestReport` writes HTML to `build/reports/jacoco/test/html/index.html` and XML beside it. JUnit results are in `build/test-results/test`; detekt results are in `build/reports/detekt`. GitHub Actions runs the same clean verification and uploads reports. Generated build files are not committed.
 
-The final local verification ran 17 tests with no failures. JaCoCo covered 161/172 lines (93.60%) and 170/214 branches (79.44%). Main is exercised in separate JVM subprocess tests, whose execution is not included in the in-process coverage report. Detekt reported zero findings with its default rule set and no suppressions.
+The final local verification ran 18 tests with no failures. JaCoCo covered 162/173 lines (93.64%) and 170/214 branches (79.44%). Main is exercised in separate JVM subprocess tests, whose execution is not included in the in-process coverage report. Detekt reported zero findings with its default rule set and no suppressions.
 
-Development used four sequential feature branches and reviewed pull requests: [domain #1](https://github.com/QiuYinuo/reading-list-ca1/pull/1), [storage #2](https://github.com/QiuYinuo/reading-list-ca1/pull/2), [CLI #3](https://github.com/QiuYinuo/reading-list-ca1/pull/3), and recommendations/quality #4. Each feature was tested before merging; see [branch model](docs/branch-model.md), [actual development log](docs/development-log.md) and [demo guide](docs/demo.md).
+Development used four sequential feature branches and reviewed pull requests: [domain #1](https://github.com/QiuYinuo/reading-list-ca1/pull/1), [storage #2](https://github.com/QiuYinuo/reading-list-ca1/pull/2), [CLI #3](https://github.com/QiuYinuo/reading-list-ca1/pull/3), and [recommendations/quality #4](https://github.com/QiuYinuo/reading-list-ca1/pull/4). Each feature was tested before merging; see [branch model](docs/branch-model.md), [actual development log](docs/development-log.md) and [demo guide](docs/demo.md).
 
 A review caught Jackson's permissive trailing-content behavior; a failing regression led to strict parser settings. This shows why valid round-trip tests alone cannot establish corruption safety. Future improvements could add locking for concurrent writers and richer reading-history analysis.
 

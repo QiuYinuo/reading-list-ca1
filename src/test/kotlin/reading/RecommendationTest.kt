@@ -27,6 +27,12 @@ class RecommendationTest {
         assertTrue(output.last().contains("Books: 6"))
         assertTrue(output.last().contains("Read pages: 100/600"))
     }
+    @Test fun `undated book sorts after every valid date`() {
+        val library = Library(listOf(
+            Book(1, "Undated", "A", 1),
+            Book(2, "Future", "A", 1, planned = "9999-12-31")))
+        assertEquals(listOf(2, 1), library.recommend(2).map { it.id })
+    }
     @Test fun `empty reads and invalid recommendation count`() {
         val output = mutableListOf<String>()
         val cli = Cli(directory.resolve("books.json"), output::add)
