@@ -4,6 +4,8 @@ plugins {
     jacoco
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
 }
+version = "1.0.0"
+
 repositories { mavenCentral() }
 kotlin { jvmToolchain(17) }
 dependencies {

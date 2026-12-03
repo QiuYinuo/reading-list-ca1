@@ -10,6 +10,9 @@ AI tools assisted with implementation, testing, and documentation preparation.
 - PR 2: three storage assertions failed before implementation. Added explicit JSON node type checks, schema/counter validation, duplicate-ID rejection and sibling-file atomic replacement. Six tests then passed. Persisted nextId is a high-water mark that the CLI will advance; deleting a book will not reset it. Missing files start empty; malformed existing files raise errors and retain their contents.
 - PR 2 review identified that Jackson readTree defaults ignore trailing documents. Added a regression that failed, then enabled FAIL_ON_TRAILING_TOKENS and strict duplicate-key detection. Seven tests passed after the fix (02-trailing-red/green evidence).
 - PR 3: added CLI workflow and invalid-input tests before implementation; all four new tests failed against the initial stub. Implemented add/edit/remove/list with status filtering, progress and rating, isolated --data paths and help independent of storage. Eleven tests passed, including delete/restart/add identity preservation and failed edits retaining original bytes.
+
+## 2026-12-03
+
 - PR 4: recommendation/search/statistics tests first failed on unknown commands. Implemented a PriorityQueue ordered by priority/date/ID, search and aggregate statistics; empty queries show an explicit empty result. Clean build, default detekt and JaCoCo passed. Added actual-JVM subprocess checks for exit codes, missing --data values, help and invalid storage paths. Final local suite: 17 tests, zero failures, line coverage 161/172 and branch coverage 170/214; subprocess Main execution is outside in-process coverage. No detekt suppressions or baseline were needed.
 - A GitHub fetch stalled during PR 3 synchronization; enabling the available local HTTP proxy allowed a fast-forward to the merged main. No history was recreated.
 
