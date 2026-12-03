@@ -50,3 +50,9 @@ Development used four sequential feature branches and reviewed pull requests: [d
 A review caught Jackson's permissive trailing-content behavior; a failing regression led to strict parser settings. This shows why valid round-trip tests alone cannot establish corruption safety. Future improvements could add locking for concurrent writers and richer reading-history analysis.
 
 AI tools assisted with implementation, testing, and documentation preparation.
+
+## Submission and references
+
+Final version: [v1.0.0 release](https://github.com/QiuYinuo/reading-list-ca1/releases/tag/v1.0.0). The release provides the application distribution and PDF report. The [Markdown report](docs/CA1_QiuYinuo_202583930015.md) includes the repository and final version links. A fresh GitHub clone passed the full build and independent installed-CLI acceptance checks on 3 December 2026.
+
+Official references: [Kotlin Gradle configuration](https://kotlinlang.org/docs/gradle-configure-project.html), [detekt Gradle plugin](https://detekt.dev/docs/1.23.8/gettingstarted/gradle/), and [GitHub pull requests](https://docs.github.com/en/pull-requests/reference/pull-requests). Assessment scope follows the supplied Software Development Tools Continuous Assessment Brief, 2026-2027.
